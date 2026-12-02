@@ -15,7 +15,7 @@ const PILIHAN_STATUS = [
 
 const PROFIL_FIELD = ['nama', 'npp', 'divisi', 'departemen', 'kelompok', 'pemohon', 'diperiksa', 'disetujui'];
 const DEFAULT_FIELD = {
-  jamMasuk: 'd-masuk', jamPulang: 'd-pulang', project: 'd-project', code: 'd-code', tarifLembur: 'd-tarif', gajiPokok: 'd-gaji',
+  jamMasuk: 'd-masuk', jamPulang: 'd-pulang', project: 'd-project', code: 'd-code', gajiPokok: 'd-gaji',
   gitRepo: 'd-git-repo', gitEmail: 'd-git-email',
 };
 
