@@ -1,0 +1,18 @@
+# Local personal and work data
+data/
+reports/
+backups/
+
+# Internal document templates and examples
+*.docx
+*.pdf
+~$*
+
+# Runtime and editor files
+node_modules/
+*.log
+.env
+.env.*
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timesheet Helper</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <strong>Timesheet</strong>
+    <span class="periode" id="periode">&mdash;</span>
+  </div>
+  <div class="actions">
+    <input type="month" id="bulan" title="Pilih bulan">
+    <span class="autosave" id="autosave"></span>
+    <button type="button" id="btn-report-lembur">Laporan Lembur</button>
+    <button type="button" id="btn-pengaturan">Pengaturan</button>
+    <button type="button" class="primary" id="btn-generate">Generate Excel</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <div class="progress">
+      <div class="progress-teks" id="progress-teks">&nbsp;</div>
+      <div class="bar"><i id="progress-bar"></i></div>
+      <button type="button" class="link" id="btn-kosong">Loncat ke hari yang belum diisi</button>
+    </div>
+    <ol class="daftar" id="daftar"></ol>
+  </aside>
+
+  <section class="editor" id="editor"></section>
+</main>
+
+<div class="drawer-bg" id="drawer-bg"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <strong>Pengaturan</strong>
+    <button type="button" class="ikon" id="btn-tutup-drawer" title="Tutup">&times;</button>
+  </div>
+
+  <div class="drawer-body">
+    <section>
+      <h3>Periode yang dilaporkan</h3>
+      <p class="ket">Kosongkan saja kalau satu bulan penuh. Berguna kalau bulan pertama masuk kerja.</p>
+      <div class="grid2">
+        <label class="field"><span>Dari tanggal</span><input type="number" id="r-dari" min="1" max="31"></label>
+        <label class="field"><span>Sampai tanggal</span><input type="number" id="r-sampai" min="1" max="31"></label>
+      </div>
+    </section>
+
+    <section>
+      <h3>Nilai default hari kerja</h3>
+      <p class="ket">Dipakai otomatis saat membuka bulan baru.</p>
+      <div class="grid2">
+        <label class="field"><span>Jam masuk</span><input type="time" id="d-masuk"></label>
+        <label class="field"><span>Jam pulang</span><input type="time" id="d-pulang"></label>
+        <label class="field"><span>Project</span><input id="d-project" list="list-project"></label>
+        <label class="field"><span>Project Code</span><input id="d-code" list="list-code"></label>
+      </div>
+      <div class="tombol-baris">
+        <button type="button" id="btn-isi-jam">Terapkan jam ke semua hari kerja</button>
+        <button type="button" id="btn-isi-project">Terapkan project &amp; code</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>Sumber task Git</h3>
+      <p class="ket">Ambil judul commit berdasarkan tanggal author dalam WIB, dari semua branch/ref lokal. Merge commit dilewati.</p>
+      <label class="field"><span>Folder repository lokal (satu per baris)</span><textarea id="d-git-repo" rows="3" placeholder="C:\Projects\nama-project" spellcheck="false"></textarea></label>
+      <label class="field"><span>Filter author: nama atau email (opsional)</span><input id="d-git-email" placeholder="Contoh: muhammadroyyan" spellcheck="false"></label>
+      <p class="ket">Nama/username dicari dalam nama atau email author, tanpa membedakan huruf besar/kecil. Email lengkap harus cocok persis. Kosongkan untuk semua author.</p>
+      <p class="ket">Gunakan tombol Ambil dari Git tanggal ini di editor kegiatan. Commit dari remote perlu sudah tersedia di repository lokal.</p>
+    </section>
+
+    <section>
+      <h3>Data diri</h3>
+      <div class="grid2">
+        <label class="field"><span>Nama</span><input id="p-nama"></label>
+        <label class="field"><span>NPP BNI</span><input id="p-npp"></label>
+        <label class="field"><span>Divisi</span><input id="p-divisi"></label>
+        <label class="field"><span>Departemen</span><input id="p-departemen"></label>
+        <label class="field"><span>Kelompok</span><input id="p-kelompok"></label>
+      </div>
+    </section>
+
+    <section>
+      <h3>Penanda tangan</h3>
+      <div class="grid2">
+        <label class="field"><span>Pemohon</span><input id="p-pemohon"></label>
+        <label class="field"><span>Diperiksa</span><input id="p-diperiksa"></label>
+        <label class="field"><span>Disetujui</span><input id="p-disetujui"></label>
+      </div>
+    </section>
+
+    <section>
+      <h3>Tabungan lembur</h3>
+      <p class="ket">Satu hari yang dicentang <b>Lembur</b> dihitung satu kali upah.</p>
+      <label class="field"><span>Nilai per lembur (Rp)</span><input type="number" id="d-tarif" min="0" step="5000"></label>
+    </section>
+
+    <section>
+      <h3>Estimasi gaji</h3>
+      <p class="ket">Gaji pokok bulanan ditambah uang makan Rp40.000 setiap hari berstatus Hadir dan upah lembur. Estimasi sebelum potongan.</p>
+      <label class="field"><span>Gaji pokok per bulan (Rp)</span><input type="number" id="d-gaji" min="0" step="1" placeholder="Isi gaji pokok kamu"></label>
+    </section>
+
+    <section>
+      <h3>Ringkasan bulan ini</h3>
+      <div class="ringkasan" id="ringkasan"></div>
+    </section>
+
+    <section>
+      <h3>Lain-lain</h3>
+      <button type="button" class="bahaya" id="btn-reset">Kosongkan semua isian bulan ini</button>
+    </section>
+  </div>
+</aside>
+
+<datalist id="list-project"></datalist>
+<datalist id="list-code"></datalist>
+<datalist id="list-aip"></datalist>
+<datalist id="list-kegiatan"></datalist>
+
+<div class="toast" id="toast"></div>
+
+<dialog id="report-lembur" style="width:min(1100px,95vw);max-height:94vh;border:1px solid #ccc;border-radius:10px">
+  <form method="dialog" style="float:right"><button aria-label="Tutup laporan lembur">Tutup</button></form>
+  <h2>Laporan Lembur</h2>
+  <p>Bulan dan periode mengikuti timesheet. Satu formulir per tanggal lembur. Task diambil dari log masing-masing tanggal; jika kosong, memakai kegiatan timesheet. Data timesheet tidak diubah.</p>
+  <div class="grid3">
+    <label class="field"><span>Mulai lembur Senin–Jumat</span><input type="time" id="report-mulai" value="18:00"></label>
+    <label class="field"><span>Asisten Manager (form harian)</span><input id="report-asisten" value="Stephanus Wijaya Nata Kusuma"></label>
+    <label class="field"><span>Catatan / persetujuan (opsional)</span><input id="report-catatan" placeholder="Isi hanya jika sudah disetujui"></label>
+  </div>
+  <p>Sabtu/Minggu memakai jam masuk. Estimasi dan realisasi rekap memakai jam yang sama dari data; periksa sebelum dikirim.</p>
+  <button type="button" id="report-generate" class="primary">Generate &amp; Preview PDF</button>
+  <div id="report-loading" hidden>
+    <div class="report-loading-heading"><span class="report-spinner" aria-hidden="true"></span><strong>Menyiapkan laporan lembur</strong><span id="report-elapsed">0 detik</span></div>
+    <progress aria-label="Generate laporan lembur sedang berlangsung"></progress>
+    <p>Membaca task log sesuai tanggal, menyusun formulir, lalu mengonversi PDF melalui Microsoft Word. Proses dapat memerlukan hingga 3 menit.</p>
+  </div>
+  <p id="report-status" role="status"></p>
+  <div id="report-result" hidden>
+    <label class="field"><span>Preview</span><select id="report-jenis"><option value="harian">Form lembur harian (gabungan)</option><option value="rekap">Rekap lembur bulanan</option></select></label>
+    <p><a id="report-download-harian">Unduh PDF harian</a> · <a id="report-download-rekap">Unduh PDF rekap</a></p>
+    <iframe id="report-frame" title="Preview PDF laporan lembur" style="width:100%;height:58vh;border:1px solid #ddd"></iframe>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
