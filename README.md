@@ -116,48 +116,6 @@ refresh halaman agar endpoint Git dan pengaturan terbaru dimuat.
 | Bulan pertama masuk kerja | **Pengaturan → Periode yang dilaporkan**, isi dari/sampai tanggal |
 | Ganti jam semua hari sekaligus | **Pengaturan → Terapkan jam ke semua hari kerja** |
 
-## Dashboard Tabungan Lembur
-
-Klik **Tabungan Lembur** di kanan atas. Isinya dihitung dari draft yang sudah ada:
-setiap hari yang dicentang **Lembur** dihitung **Rp225.000** (satu kali per hari,
-bukan per jam). Yang ditampilkan:
-
-- Total tabungan sampai sekarang, nominal bulan berjalan, rata-rata per bulan,
-  dan bulan dengan lembur terbanyak.
-- Grafik batang nominal per bulan.
-- Tabel rincian per bulan plus kolom tabungan kumulatif.
-- Daftar tanggal lembur lengkap dengan jam, durasi, dan kegiatannya.
-
-Hanya tanggal di dalam **periode yang dilaporkan** yang ikut dihitung. Tarifnya
-bisa diubah di **Pengaturan → Tabungan lembur** (tersimpan di `data/profile.json`
-sebagai `tarifLembur`). Draft disimpan dulu otomatis sebelum angkanya dihitung,
-jadi centang lembur yang baru saja diubah langsung ikut terhitung.
-
-## Estimasi gaji
-
-Di panel **Tabungan Lembur**, pilih tab **Estimasi Gaji**. Isi **Pengaturan →
-Estimasi gaji → Gaji pokok per bulan** terlebih dahulu. Rumusnya:
-
-**Gaji pokok + (jumlah hari Hadir × Rp40.000) + upah lembur.**
-
-Tab ini menampilkan kartu komponen bulan yang dipilih, grafik bulanan, rekap
-bulanan dengan total kumulatif, serta rincian setiap tanggal (status, jam,
-kegiatan, uang makan, lembur, dan total harian). Gaji pokok ditambahkan pada
-total bulanan, bukan dibagi ke setiap hari.
-
-Uang makan hanya untuk status **Hadir**, termasuk akhir pekan yang diubah
-menjadi Hadir. Cuti, izin, sakit, libur, dan tanggal di luar periode laporan
-tidak mendapat uang makan. Hari mendatang berstatus Hadir ikut sebagai
-proyeksi karena status hari kerja diisi otomatis oleh aplikasi.
-
-Estimasi belum memperhitungkan pajak, BPJS, potongan lain, maupun prorata
-gaji pokok untuk periode parsial. Gaji pokok dihitung penuh sekali per bulan
-draft yang tercatat. Gaji pokok dan tarif lembur terbaru berlaku untuk semua
-bulan. Jika gaji pokok belum diisi, aplikasi menampilkan pemberitahuan dan
-hanya menjumlahkan uang makan serta lembur.
-
-Periksa perhitungan dengan `node --test`.
-
 ## Hasilnya ke mana
 
 ```
